@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UGLY WEARZ — Certified Ugly Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --lime:#ccff00;
+  --black:#0a0a0a;
+  --bone:#f3f0e7;
+  --ink:#111;
+  --pink:#ff2e88;
+  --blue:#2e4bff;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  background:var(--black);
+  color:var(--bone);
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (max-width:768px){body{cursor:auto}}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.display{font-family:"Archivo Black",sans-serif;text-transform:uppercase;line-height:.82;letter-spacing:-.02em}
+.syne{font-family:"Syne",sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* ---------- film grain ---------- */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:9998;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation:grain .6s steps(2) infinite;mix-blend-mode:overlay}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
+
+/* ---------- custom cursor ---------- */
+.cur,.cur-d{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;border-radius:50%;mix-blend-mode:difference}
+.cur{width:42px;height:42px;border:1.5px solid #fff;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),background .3s}
+.cur-d{width:6px;height:6px;background:#fff;transform:translate(-50%,-50%)}
+.cur.grow{width:90px;height:90px;background:#fff}
+.cur.grow::after{content:"VIEW";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#000;font-size:11px;font-weight:700;letter-spacing:1px}
+@media (max-width:768px){.cur,.cur-d{display:none}}
+
+/* ---------- preloader ---------- */
+.loader{position:fixed;inset:0;z-index:10000;background:var(--black);display:flex;align-items:flex-end;justify-content:space-between;padding:48px;transition:transform 1s var(--ease)}
+.loader.done{transform:translateY(-100%)}
+.loader .lname{font-size:clamp(40px,9vw,140px)}
+.loader .lpct{font-size:clamp(40px,9vw,140px);color:var(--lime)}
+.loader .bar{position:absolute;bottom:0;left:0;height:4px;background:var(--lime);width:0%}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:22px 32px;mix-blend-mode:difference}
+header .logo{font-size:22px}
+header nav{display:flex;gap:28px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+header nav a{position:relative}
+header nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--lime);transition:width .3s var(--ease)}
+header nav a:hover::after{width:100%}
+.bag{border:1.5px solid #fff;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;text-transform:uppercase}
+@media (max-width:768px){header nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:114vh;position:relative;display:flex;flex-direction:column;padding:120px 0 44px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(115% 80% at 50% -8%, rgba(204,255,0,.14), transparent 52%),
+    radial-gradient(90% 65% at 50% 118%, rgba(46,75,255,.18), transparent 60%),
+    linear-gradient(180deg,#000 0%,#0c0d09 42%,#050505 100%);}
+.hero-bg::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);opacity:.5;mix-blend-mode:overlay}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 115% at 50% 45%,transparent 52%,rgba(0,0,0,.9))}
+.hero-glow{position:absolute;z-index:1;width:720px;height:720px;border-radius:50%;top:34%;left:50%;
+  background:radial-gradient(circle,rgba(204,255,0,.20),transparent 64%);filter:blur(40px);
+  transform:translate(-50%,-50%);pointer-events:none;transition:transform .2s ease-out}
+.hero-watermark{position:absolute;z-index:1;left:50%;top:66%;transform:translate(-50%,-50%);
+  font-size:clamp(80px,21vw,320px);color:transparent;-webkit-text-stroke:1.5px rgba(243,240,231,.05);
+  white-space:nowrap;pointer-events:none;line-height:1}
+.hero-mega{position:relative;z-index:3;flex:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero-mega h1{font-size:clamp(88px,22vw,360px);
+  background:linear-gradient(180deg,#ffffff 0%,#efece0 55%,#c9c5b5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 24px 60px rgba(0,0,0,.65))}
+.hero-mega h1 .o{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+.hero-photo{position:absolute;z-index:2;width:clamp(260px,30vw,440px);height:clamp(360px,42vw,560px);
+  border-radius:10px;overflow:hidden;top:48%;left:50%;transform:translate(-50%,-50%);
+  box-shadow:0 50px 130px rgba(0,0,0,.75),0 0 0 1px rgba(243,240,231,.06)}
+.hero-photo img{filter:grayscale(.15) contrast(1.05)}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,10,10,.05),rgba(8,8,8,.55)),linear-gradient(125deg,rgba(204,255,0,.14),transparent 60%)}
+.hero-foot{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:30px;
+  margin-top:auto;padding-top:26px;border-top:1px solid rgba(243,240,231,.13)}
+.hf-col p{max-width:320px;font-size:15px;color:#bdbdb4;margin-top:12px;line-height:1.5}
+.hf-col.center{display:flex;justify-content:center;align-items:flex-end}
+.hf-col.right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;text-align:right}
+.hero-tag{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--lime)}
+.hero-tag.dim{color:#7a7a72}
+.float-badge{position:absolute;z-index:4;background:var(--lime);color:#000;font-weight:700;font-size:12px;text-transform:uppercase;border-radius:999px;padding:10px 18px;letter-spacing:1px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.fb1{top:20%;left:13%}
+.fb2{top:62%;right:11%;background:var(--pink);color:#fff}
+.scrolldown{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888;z-index:5;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@media (max-width:768px){
+  .hero{min-height:100vh;padding-top:100px}
+  .hero-photo{width:210px;height:290px}
+  .fb1,.fb2{display:none}
+  .hero-foot{grid-template-columns:1fr;gap:18px}
+  .hf-col.center,.hf-col.right{align-items:flex-start;text-align:left}
+}
+
+/* ---------- marquee ---------- */
+.marquee{display:flex;overflow:hidden;white-space:nowrap;border-top:2px solid var(--bone);border-bottom:2px solid var(--bone);padding:18px 0;background:var(--lime);color:#000}
+.marquee.alt{background:var(--black);color:var(--bone);border-color:var(--lime)}
+.marquee .track{display:flex;gap:40px;padding-right:40px;animation:scroll 22s linear infinite;will-change:transform}
+.marquee.alt .track{animation-direction:reverse;animation-duration:28s}
+.marquee span{font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:30px;letter-spacing:-.01em;display:flex;align-items:center;gap:40px}
+.marquee span::after{content:"✦";color:inherit;font-size:20px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- section heading ---------- */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:48px}
+.shead h2{font-size:clamp(44px,8vw,120px)}
+.shead .num{font-size:14px;color:var(--lime);font-weight:700;letter-spacing:2px}
+.shead p{max-width:300px;color:#9b9b94;font-size:14px}
+
+/* ---------- drops / products ---------- */
+.drops{padding:120px 0}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pcard{position:relative;background:#141414;border-radius:6px;overflow:hidden;aspect-ratio:3/4;will-change:transform}
+.pcard img{transition:transform .8s var(--ease);filter:grayscale(.2)}
+.pcard:hover img{transform:scale(1.08)}
+.pcard .meta{position:absolute;inset:auto 0 0 0;padding:20px;display:flex;justify-content:space-between;align-items:flex-end;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.pcard .pname{font-weight:700;font-size:16px;text-transform:uppercase}
+.pcard .pprice{color:var(--lime);font-weight:700}
+.pcard .ptag{position:absolute;top:14px;left:14px;background:var(--bone);color:#000;font-size:10px;font-weight:700;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:1px}
+.pcard.sold .ptag{background:var(--pink);color:#fff}
+@media (max-width:900px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr}}
+
+/* ---------- stats ---------- */
+.stats{padding:80px 0;border-top:2px solid #222;border-bottom:2px solid #222}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.sgrid .snum{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,7vw,86px);color:var(--lime);line-height:1}
+.sgrid .slabel{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#888;margin-top:10px}
+@media (max-width:700px){.sgrid{grid-template-columns:repeat(2,1fr);gap:50px}}
+
+/* ---------- big editorial ---------- */
+.manifesto{padding:140px 0;text-align:center}
+.manifesto h2{font-size:clamp(34px,6vw,90px);max-width:1100px;margin:0 auto;line-height:1.02}
+.manifesto h2 em{font-style:normal;color:var(--lime)}
+.manifesto h2 .strike{color:#444;text-decoration:line-through}
+
+/* ---------- featured drop split ---------- */
+.feature{padding:120px 0}
+.fsplit{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:10px;overflow:hidden;min-height:560px}
+.fsplit .ftext{background:var(--lime);color:#000;padding:60px;display:flex;flex-direction:column;justify-content:space-between}
+.fsplit .ftext h3{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,6vw,80px);text-transform:uppercase;line-height:.9}
+.fsplit .ftext p{font-size:16px;max-width:360px;margin:24px 0}
+.fsplit .ftext .tags{display:flex;gap:8px;flex-wrap:wrap}
+.fsplit .ftext .tags span{border:1.5px solid #000;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:700;text-transform:uppercase}
+.fsplit .fimg{position:relative;overflow:hidden}
+.fsplit .fimg img{transition:transform 1s var(--ease)}
+.fsplit:hover .fimg img{transform:scale(1.06)}
+@media (max-width:800px){.fsplit{grid-template-columns:1fr}.fsplit .ftext{padding:40px}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:1px;padding:16px 28px;border-radius:999px;border:none;cursor:none;transition:transform .2s var(--ease)}
+.btn.lime{background:var(--lime);color:#000}
+.btn.outline{background:transparent;border:1.5px solid currentColor}
+.magnetic{will-change:transform}
+
+/* ---------- newsletter ---------- */
+.news{padding:140px 0;text-align:center}
+.news h2{font-size:clamp(44px,9vw,150px);margin-bottom:30px}
+.news form{display:flex;max-width:560px;margin:0 auto;gap:0;border:2px solid var(--bone);border-radius:999px;overflow:hidden;padding:6px 6px 6px 24px}
+.news input{flex:1;background:transparent;border:none;color:var(--bone);font-size:16px;font-family:inherit;outline:none}
+.news input::placeholder{color:#777}
+.news button{white-space:nowrap}
+@media (max-width:560px){.news form{flex-direction:column;border-radius:20px;padding:16px}.news input{text-align:center;padding:12px 0}}
+
+/* ---------- footer ---------- */
+footer{padding:80px 0 40px;border-top:2px solid #222}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:60px}
+.fcols h4{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--lime);margin-bottom:18px}
+.fcols a{display:block;color:#aaa;font-size:14px;margin-bottom:10px;transition:color .2s}
+.fcols a:hover{color:var(--bone)}
+.fbig{font-family:"Archivo Black",sans-serif;font-size:clamp(60px,18vw,260px);text-transform:uppercase;line-height:.8;color:#1a1a1a;text-align:center;letter-spacing:-.02em;-webkit-text-stroke:1px #333}
+.fbottom{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-top:30px;flex-wrap:wrap;gap:10px}
+@media (max-width:700px){.fcols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cur"></div>
+<div class="cur-d"></div>
+
+<!-- PRELOADER -->
+<div class="loader" id="loader">
+  <div class="lname display">UGLY</div>
+  <div class="lpct display" id="lpct">0</div>
+  <div class="bar" id="lbar"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo display">UGLY WEARZ</a>
+  <nav>
+    <a href="#drops" data-cursor>Drops</a>
+    <a href="#feature" data-cursor>Collections</a>
+    <a href="#manifesto" data-cursor>Manifesto</a>
+    <a href="#news" data-cursor>Contact</a>
+  </nav>
+  <a href="#" class="bag" data-cursor>Bag (2)</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="hero-watermark display" aria-hidden="true">WEARZ</div>
+
+  <div class="float-badge fb1" data-float="2">★ Certified Ugly</div>
+  <div class="float-badge fb2" data-float="-3">Drop 02 / 2026</div>
+
+  <div class="hero-photo" data-float="1.5">
+    <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?w=700&q=80" alt="Streetwear model" />
+  </div>
+
+  <div class="wrap hero-mega">
+    <h1 class="display" data-glitch>UGLY<span class="o">.</span></h1>
+  </div>
+
+  <div class="wrap hero-foot">
+    <div class="hf-col">
+      <span class="hero-tag">▶ Spring/Summer Drop</span>
+      <p>Streetwear so ugly it's iconic. Heavyweight, oversized, and made for the ones who never blended in.</p>
+    </div>
+    <div class="hf-col center">
+      <button class="btn lime magnetic" data-cursor>Shop the drop →</button>
+    </div>
+    <div class="hf-col right">
+      <span class="hero-tag">Est. 2026 · Worldwide</span>
+      <span class="hero-tag dim">Free shipping over $120</span>
+    </div>
+  </div>
+  <div class="scrolldown">scroll ↓</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track">
+    <span>NEW DROP</span><span>UGLY WEARZ</span><span>LIMITED</span><span>OVERSIZED</span><span>HANDMADE</span>
+    <span>NEW DROP</span><span>UGLY WEARZ</span><span>LIMITED</span><span>OVERSIZED</span><span>HANDMADE</span>
+  </div>
+</div>
+
+<!-- DROPS -->
+<section class="drops wrap" id="drops">
+  <div class="shead reveal">
+    <div>
+      <span class="num">01 — THE DROP</span>
+      <h2 class="display">Latest<br>Gear</h2>
+    </div>
+    <p>Six pieces. Limited runs. When they're gone, they're gone for good. No restocks, no excuses.</p>
+  </div>
+  <div class="pgrid">
+    <article class="pcard reveal" data-cursor data-tilt><span class="ptag">New</span><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" alt="" /><div class="meta"><span class="pname">Voidcore Hoodie</span><span class="pprice">$129</span></div></article>
+    <article class="pcard reveal" data-cursor data-tilt><span class="ptag">Hot</span><img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80" alt="" /><div class="meta"><span class="pname">Brutal Puffer</span><span class="pprice">$214</span></div></article>
+    <article class="pcard reveal sold" data-cursor data-tilt><span class="ptag">Sold Out</span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="" /><div class="meta"><span class="pname">Sneaker RY-209</span><span class="pprice">$185</span></div></article>
+    <article class="pcard reveal" data-cursor data-tilt><span class="ptag">New</span><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" alt="" /><div class="meta"><span class="pname">Lazy Star Tee</span><span class="pprice">$59</span></div></article>
+    <article class="pcard reveal" data-cursor data-tilt><span class="ptag">New</span><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80" alt="" /><div class="meta"><span class="pname">Saturn Cap</span><span class="pprice">$45</span></div></article>
+    <article class="pcard reveal" data-cursor data-tilt><span class="ptag">Hot</span><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="" /><div class="meta"><span class="pname">Heavenly Bag</span><span class="pprice">$96</span></div></article>
+  </div>
+</section>
+
+<!-- MARQUEE ALT -->
+<div class="marquee alt">
+  <div class="track">
+    <span>FREE SHIPPING $120+</span><span>WORLDWIDE</span><span>NO RESTOCKS</span><span>STAY UGLY</span>
+    <span>FREE SHIPPING $120+</span><span>WORLDWIDE</span><span>NO RESTOCKS</span><span>STAY UGLY</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats wrap">
+  <div class="sgrid">
+    <div class="reveal"><div class="snum" data-count="48">0</div><div class="slabel">Drops Released</div></div>
+    <div class="reveal"><div class="snum" data-count="120" data-suffix="K">0</div><div class="slabel">Community</div></div>
+    <div class="reveal"><div class="snum" data-count="99" data-suffix="%">0</div><div class="slabel">Sell-Through</div></div>
+    <div class="reveal"><div class="snum" data-count="32">0</div><div class="slabel">Countries</div></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto wrap" id="manifesto">
+  <h2 class="syne reveal">We don't make <span class="strike">pretty</span> <em>clothes</em>. We make pieces that turn heads, break rules, and look better the more you <em>live in them</em>.</h2>
+</section>
+
+<!-- FEATURE -->
+<section class="feature wrap" id="feature">
+  <div class="fsplit reveal">
+    <div class="ftext">
+      <span class="num" style="font-weight:700;letter-spacing:2px;font-size:13px">02 — CAPSULE</span>
+      <h3>Fall<br>Winter<br>'26</h3>
+      <p>A muted capsule of seasonal staples built from heavyweight cotton and reinforced everything. Engineered to outlive trends.</p>
+      <div>
+        <div class="tags" style="margin-bottom:24px">
+          <span>Oversized</span><span>100% Cotton</span><span>Limited</span><span>Handmade</span>
+        </div>
+        <button class="btn magnetic" data-cursor>Shop the drop →</button>
+      </div>
+    </div>
+    <div class="fimg">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80" alt="Fall winter capsule" />
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news wrap" id="news">
+  <h2 class="display reveal">Stay<br>Ugly.</h2>
+  <p class="reveal" style="color:#9b9b94;margin-bottom:30px;font-size:15px">Get early access to drops + 10% off your first order.</p>
+  <form class="reveal" onsubmit="return false" id="newsForm">
+    <input type="email" placeholder="your@email.com" required />
+    <button class="btn lime magnetic" data-cursor>Subscribe →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <h4>Ugly Wearz</h4>
+        <p style="color:#888;max-width:280px;font-size:14px">Certified ugly streetwear. Designed in-house, dropped weekly, worn worldwide.</p>
+      </div>
+      <div><h4>Shop</h4><a href="#" data-cursor>Hoodies</a><a href="#" data-cursor>Jackets</a><a href="#" data-cursor>Tees</a><a href="#" data-cursor>Accessories</a></div>
+      <div><h4>Company</h4><a href="#" data-cursor>About</a><a href="#" data-cursor>Stores</a><a href="#" data-cursor>Careers</a><a href="#" data-cursor>Press</a></div>
+      <div><h4>Social</h4><a href="#" data-cursor>Instagram</a><a href="#" data-cursor>TikTok</a><a href="#" data-cursor>YouTube</a><a href="#" data-cursor>Discord</a></div>
+    </div>
+  </div>
+  <div class="fbig">UGLY WEARZ</div>
+  <div class="wrap fbottom">
+    <span>© 2026 Ugly Wearz. Stay ugly.</span>
+    <span>Terms · Privacy · Cookies</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- PRELOADER ---------- */
+const loader=document.getElementById('loader'),lpct=document.getElementById('lpct'),lbar=document.getElementById('lbar');
+let p=0;
+const tick=setInterval(()=>{
+  p+=Math.floor(Math.random()*8)+2;
+  if(p>=100){p=100;clearInterval(tick);setTimeout(()=>loader.classList.add('done'),350);}
+  lpct.textContent=p;lbar.style.width=p+'%';
+},90);
+
+/* ---------- CUSTOM CURSOR ---------- */
+const cur=document.querySelector('.cur'),curD=document.querySelector('.cur-d');
+let mx=0,my=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;curD.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+(function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
+document.querySelectorAll('[data-cursor]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('grow'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('grow'));
+});
+
+/* ---------- SCROLL REVEAL ---------- */
+const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%3)*90);io.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- COUNTERS ---------- */
+const cio=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,tgt=+el.dataset.count,suf=el.dataset.suffix||'';let n=0;const step=tgt/60;const t=setInterval(()=>{n+=step;if(n>=tgt){n=tgt;clearInterval(t);}el.textContent=Math.round(n)+suf;},16);cio.unobserve(el);}});},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- MAGNETIC BUTTONS ---------- */
+document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2;const y=e.clientY-r.top-r.height/2;btn.style.transform=`translate(${x*.35}px,${y*.45}px)`;});
+  btn.addEventListener('mouseleave',()=>btn.style.transform='translate(0,0)');
+});
+
+/* ---------- TILT CARDS ---------- */
+document.querySelectorAll('[data-tilt]').forEach(card=>{
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5;const py=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${px*8}deg) rotateX(${-py*8}deg) translateZ(10px)`;});
+  card.addEventListener('mouseleave',()=>card.style.transform='perspective(800px) rotateY(0) rotateX(0)');
+});
+
+/* ---------- PARALLAX FLOATERS + HERO ---------- */
+const floaters=document.querySelectorAll('[data-float]');
+const heroMega=document.querySelector('.hero-mega h1');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  floaters.forEach(f=>{const s=+f.dataset.float;f.style.transform=(f.classList.contains('hero-photo')?'translate(-50%,-50%) ':'')+`translateY(${y*s*.12}px)`;});
+  if(heroMega)heroMega.style.transform=`translateY(${y*.25}px)`;
+},{passive:true});
+
+/* mouse parallax on hero photo + spotlight glow */
+const photo=document.querySelector('.hero-photo');
+const heroGlow=document.getElementById('heroGlow');
+addEventListener('mousemove',e=>{
+  const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+  if(scrollY<innerHeight){
+    if(photo)photo.style.transform=`translate(-50%,-50%) translate(${dx*30}px,${dy*30}px)`;
+    if(heroGlow)heroGlow.style.transform=`translate(-50%,-50%) translate(${dx*120}px,${dy*100}px)`;
+  }
+});
+
+/* ---------- GLITCH HERO ON HOVER ---------- */
+const g=document.querySelector('[data-glitch]');
+const orig=g.innerHTML;
+const glyphs='█▓�@#%&UGLY!*';
+g.addEventListener('mouseenter',()=>{
+  let i=0;const t=setInterval(()=>{
+    g.textContent=Array.from('UGLY').map((c,j)=>j<i?c:glyphs[Math.floor(Math.random()*glyphs.length)]).join('');
+    i++;if(i>4){clearInterval(t);g.innerHTML=orig;}
+  },60);
+});
+
+/* ---------- NEWSLETTER ---------- */
+document.getElementById('newsForm').addEventListener('submit',function(){
+  const inp=this.querySelector('input'),b=this.querySelector('button');
+  if(inp.value){b.textContent='You\'re in ✓';inp.value='';setTimeout(()=>b.textContent='Subscribe →',2500);}
+});
+</script>
+</body>
+</html>
